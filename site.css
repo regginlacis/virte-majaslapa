@@ -116,4 +116,4 @@ td a{display:inline-block;padding:6px 0;margin:-6px 0}.fit{min-width:0}
 h1,h2,.small5 p{overflow-wrap:break-word;hyphens:manual}@media(max-width:899px){.half{grid-template-columns:minmax(0,1fr)}.ph h1,.half h2{hyphens:auto}}
 @media(min-width:900px) and (max-width:1200px){.ph h1{font-size:clamp(35px,4vw,48px)}}
 @media(max-width:380px){.seg span{font-size:13.5px;padding:6px 3px}.seg label{min-width:0}}
-@media(max-width:340px){.seg span{font-size:12.5px;letter-spacing:-.01em}}
+@media(max-width:340px){.seg span{font-size:12px;letter-spacing:-.02em;padding:6px 1px}}
