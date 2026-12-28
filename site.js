@@ -14,14 +14,16 @@ mb.onclick = () => { const o = top_.classList.toggle("open"); mb.setAttribute("a
 document.addEventListener("click", e => { if (!top_.contains(e.target)) shut(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
 
-/* parādīšanās */
+/* galvene: augšā daļa no pirmā ekrāna, ritinot kļūst par joslu */
+const stick = () => top_.classList.toggle("stuck", scrollY > 24);
+addEventListener("scroll", stick, { passive: true }); stick();
+
+/* apakšējā josla telefonā */
 if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  $$(".rv,.tl").forEach(e => io.observe(e));
   const bar = $(".bar"), first = $("main > :first-child"), form = $("#pieteikums"), vis = new Map();
   const bo = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); bar.classList.toggle("on", ![...vis.values()].some(Boolean)); });
   [first, form].forEach(e => e && bo.observe(e));
-} else $$(".rv,.tl").forEach(e => e.classList.add("in"));
+}
 
 /* vienmērīga skaitļu maiņa zīmējumos */
 function tween(draw) {
@@ -108,7 +110,7 @@ const C = $("#pagrabs");
 if (C) {
   const svg = $(".scene svg", C), S = 66, W = 640, G = 170;
   const draw = tween(t => {
-    const L = t.l * S, H = 2 * S, x = W - L - 46, y = t.e > 1.5 ? G + 30 : G + 46;
+    const L = t.l * S, H = 2 * S, x = (W - L + 140) / 2, y = t.e > 1.5 ? G + 30 : G + 46;
     let s = `<rect x="-900" y="-900" width="2600" height="${G + 900}" fill="#cfd6d6"/>`;
     const soil = "#23211d", e = Math.round(t.e);
     if (e === 1) s += `<path d="M-900 1700V${y + H + 6}H${x}V${y + 8}Q${x + 10} ${G - 40} ${x + 90} ${G - 46}H1700V1700z" fill="${soil}"/><path d="M${x} ${y + 8}Q${x + 10} ${G - 40} ${x + 90} ${G - 46}H1700" fill="none" stroke="#5d7a3e" stroke-width="9"/><path d="M-900 ${y + H + 6}H${x}" stroke="#5d7a3e" stroke-width="9"/>`;
@@ -124,7 +126,7 @@ if (C) {
     if (t.gr > .5) s += `<rect x="${x + 7}" y="${y + H - 16}" width="${L - 14}" height="6" fill="#b9bebd"/>`;
     if (t.wall > .5) s += `<rect x="${x + L * .55}" y="${y + 7}" width="7" height="${H - 14}" fill="#f3f3ef"/>`;
     const v = x + L - 34; s += `<path d="M${v} ${y + 6}V${(e === 1 ? G - 46 : G) - 34}h16" fill="none" stroke="#0b0c0c" stroke-width="10"/>`;
-    s += man(x + 48 + (e === 2 ? 58 : 0), y + H - (t.gr > .5 ? 16 : 7), S * .98) + dim(x, y + H + 22, x + L, y + H + 22, m(t.l * 1000)) + dim(x + L + 14, y, x + L + 14, y + H, "", 1) + T(x + L - 6, y + H + 46, "Ø 2 m", 'fill="#fff" text-anchor="end"');
+    s += man(x + 48 + (e === 2 ? 58 : 0), y + H - (t.gr > .5 ? 16 : 7), S * .98) + dim(x, y + H + 22, x + L, y + H + 22, m(t.l * 1000) + ", Ø 2 m") + dim(x + L + 14, y, x + L + 14, y + H, "", 1);
     svg.innerHTML = s;
   });
   const upd = () => {
