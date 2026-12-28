@@ -17,7 +17,7 @@ h1{font-size:clamp(36px,4.9vw,78px);line-height:1.08}
 h2{font-size:clamp(27px,2.7vw,42px);line-height:1.12}
 h3{font-size:clamp(19px,1.5vw,23px);letter-spacing:-.01em;line-height:1.12}
 p{max-width:62ch;text-wrap:pretty}
-.b{position:relative;border-radius:var(--r);padding:clamp(52px,7vw,112px) var(--p);margin-top:var(--g);overflow:hidden;background:var(--ink);color:#fff}
+.b{position:relative;border-radius:var(--r);padding:clamp(52px,7vw,112px) var(--p);margin-top:var(--g);overflow:hidden;overflow:clip;background:var(--ink);color:#fff}
 .b.soft{background:var(--soft);color:var(--ink)}.b.open{background:none;color:var(--ink);border-radius:0;overflow:visible;padding-block:clamp(48px,5.4vw,88px)}.b.open+.b.open{border-top:1px solid rgba(15,16,16,.2);margin-inline:var(--p);padding-inline:0;margin-top:0}.big-p{font-size:clamp(18px,1.4vw,21px)}
 .b>.lead{margin-top:20px;font-size:clamp(17px,1.4vw,21px);color:var(--mute)}.light>.lead,.yellow>.lead{color:#3c3e3b}
 .two{display:grid;gap:36px}@media(min-width:900px){.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}}
