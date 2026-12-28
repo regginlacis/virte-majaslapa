@@ -24,6 +24,8 @@ if (H) {
   const tr = $(".shots", H), li = $$(".three a", H), im = $$("img", tr); let timer, at = 0, own = false;
   const show = i => { at = i; tr.style.transform = `translateX(${-100 * i}%)`; li.forEach((a, k) => a.classList.toggle("on", k === i)); };
   const next = async () => { try { await im[at + 1].decode(); } catch { return; } if (own) return; show(at + 1); if (at < im.length - 1) timer = setTimeout(next, 2600); };
+  const rest = () => im.slice(1).forEach(x => { x.srcset = x.dataset.srcset; x.src = x.dataset.src; });
+  addEventListener("load", rest);
   if (!calm) addEventListener("load", () => { timer = setTimeout(next, 1500); });
   li.forEach((a, i) => ["pointerenter", "focus"].forEach(t => a.addEventListener(t, e => { if (e.pointerType === "touch") return; own = true; clearTimeout(timer); show(i); })));
   show(0);
