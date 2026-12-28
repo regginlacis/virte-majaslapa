@@ -98,7 +98,7 @@ td a{display:inline-block;padding:6px 0;margin:-6px 0}.fit{min-width:0}
 .lg{display:flex;align-items:center;margin-left:4px}.top nav .lg a{padding:0 7px;font-size:14px}.lg a[aria-current]{color:var(--y)}
 @media(max-width:1020px){.lg{order:-1;margin:0 0 6px;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:6px}.top nav .lg a{flex:1;justify-content:center;font-size:16px;min-height:48px;padding:0}}
 .rep{margin-top:24px;font-size:16px}.ct .rep a{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:899px){.b:not(.ph,.hero,.half,.tool,.pair .b){padding-block:40px}.tool .ctl{padding-block:36px 28px}.tool .res{padding-bottom:36px}.b.open{padding-block:36px}.b.open+.b.open{padding-top:4px}.two{gap:22px}
+@media(max-width:899px){.b:not(.weld,.ph,.hero,.half,.tool,.pair .b){padding-block:40px}.tool .ctl{padding-block:36px 28px}.tool .res{padding-bottom:36px}.b.open{padding-block:36px}.b.open+.b.open{padding-top:4px}.two{gap:22px}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding:0 var(--g) 8px;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal figure{flex:0 0 80%;scroll-snap-align:center}
 .half>img{min-height:0;height:250px}.half .tx{padding-block:32px 36px}.ls{margin-top:16px}.ls li{padding:10px 0}.spec div{padding:11px 0}
 .big4{grid-template-columns:1fr 1fr;gap:24px 12px;margin-top:22px}.big4 .pc p{display:none}.pc div{grid-template-columns:1fr;gap:2px;margin-top:10px}.pc h3{font-size:18px}.small5{margin-top:28px}
@@ -117,3 +117,6 @@ h1,h2,.small5 p{overflow-wrap:break-word;hyphens:manual}@media(max-width:899px){
 @media(min-width:900px) and (max-width:1200px){.ph h1{font-size:clamp(35px,4vw,48px)}}
 @media(max-width:380px){.seg span{font-size:13.5px;padding:6px 3px}.seg label{min-width:0}}
 @media(max-width:340px){.seg span{font-size:12px;letter-spacing:-.02em;padding:6px 1px}}
+.b.weld{padding:0}.weld>img{width:100%;height:300px;object-fit:cover;object-position:50% 40%}.weld .tx{padding:30px var(--p) 36px;background:var(--ink)}.weld h2{font-size:clamp(30px,3.6vw,56px)}.weld p{margin-top:16px;color:#dfe1df;font-size:clamp(17px,1.3vw,20px)}.weld .acts{margin-top:24px}
+@media(min-width:900px){.weld>img{height:clamp(600px,54vw,820px);object-position:50% 30%}.weld .tx{position:absolute;left:0;bottom:0;width:min(600px,48%);padding:44px 48px 52px var(--p);border-top-right-radius:var(--r)}}
+.fr{touch-action:pan-y}

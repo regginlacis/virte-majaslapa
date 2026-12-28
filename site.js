@@ -31,7 +31,6 @@ const RU = LG === "ru", U = { m: RU ? "м" : "m", kg: RU ? "кг" : "kg" };
 const num = (n, o) => n.toLocaleString(t.loc, { useGrouping: "min2", ...o }).replace(/\s/g, "\u00a0");
 const eur = n => { const x = num(n, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); return LG === "en" ? "€" + x : x + "\u00a0€"; };
 const m = n => num(n / 1000, { maximumFractionDigits: 2 }) + "\u00a0" + U.m;
-const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 /* izvēlne */
 const top_ = $(".top"), mb = $(".mb"), dd = $(".dd");
@@ -49,11 +48,15 @@ const H = $(".hero");
 if (H) {
   const tr = $(".shots", H), li = $$(".three a", H), im = $$("img", tr); let timer, at = 0, own = false;
   const show = i => { at = i; tr.style.transform = `translateX(${-100 * i}%)`; li.forEach((a, k) => a.classList.toggle("on", k === i)); };
-  const next = async () => { try { await im[at + 1].decode(); } catch { return; } if (own) return; show(at + 1); if (at < im.length - 1) timer = setTimeout(next, 2600); };
+  const next = async () => { const g = im[at + 1]; if (!(g.complete && g.naturalWidth)) await new Promise(k => { g.onload = k; setTimeout(k, 8000); }); if (own) return; show(at + 1); if (at < im.length - 1) timer = setTimeout(next, 2600); };
   const rest = () => im.slice(1).forEach(x => { x.srcset = x.dataset.srcset; x.src = x.dataset.src; });
   addEventListener("load", rest);
-  if (!calm) addEventListener("load", () => { timer = setTimeout(next, 1500); });
+  addEventListener("load", () => { timer = setTimeout(next, 1500); });
   li.forEach((a, i) => ["pointerenter", "focus"].forEach(t => a.addEventListener(t, e => { if (e.pointerType === "touch") return; own = true; clearTimeout(timer); show(i); })));
+  /* telefonā: bildi velk uz sāniem vai pieskaras, lai redzētu nākamo */
+  const fr = $(".fr", H); let x0 = 0, y0 = 0;
+  fr.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  fr.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) return; own = true; clearTimeout(timer); show((at + (dx > 30 ? im.length - 1 : 1)) % im.length); }, { passive: true });
   show(0);
 }
 
